@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LUMEN — An Editorial Essay on Human Luminescence</title>
+    
+    <!-- Google Fonts: Merriweather for serif editorial styling, Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#FAF9F6', // Warm white paper feel
+                            100: '#F5F4F0',
+                            200: '#EAE8E1',
+                            300: '#D6D3C8',
+                            800: '#2C2B29',
+                            900: '#1C1B1A',
+                        },
+                        amber: {
+                            50: '#FEFDF5',
+                            100: '#FEF9E6',
+                            200: '#FDF0C3',
+                            500: '#D97706',
+                            600: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar to match editorial vibe */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6D3C8;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2C2B29;
+        }
+        /* Fade-in animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-serif selection:bg-amber-200 selection:text-amber-900 overflow-x-hidden antialiased">
+
+    <!-- Editorial Masthead / Header -->
+    <header class="border-b border-stone-200 py-6 px-6 md:px-12 bg-stone-50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-xs tracking-widest uppercase font-sans font-semibold text-stone-500">
+            <div>
+                <span>Issue No. 04 — Summer 2026</span>
+            </div>
+            <div class="absolute left-1/2 transform -translate-x-1/2 text-center">
+                <a href="#" class="text-xl md:text-2xl font-display font-bold tracking-tight text-stone-900 hover:text-amber-600 transition-colors">THE LUMEN</a>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="#history" class="hover:text-stone-900 transition-colors hidden md:inline">History</a>
+                <a href="#anatomy" class="hover:text-stone-900 transition-colors hidden md:inline">Anatomy</a>
+                <a href="#kelvin" class="hover:text-stone-900 transition-colors hidden md:inline">Atmosphere</a>
+                <a href="#calculator" class="hover:text-stone-900 transition-colors">Efficiency</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cover Article Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-24 border-b border-stone-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Side: Editorial Typography -->
+            <div class="lg:col-span-7 flex flex-col justify-center space-y-6">
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-widest font-sans font-bold text-amber-600">Special Interactive Essay</span>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight leading-[0.95] text-stone-900">
+                        Flipping <br>
+                        <span class="italic text-stone-700 font-light">the</span> Switch.
+                    </h1>
+                </div>
+                <p class="text-xl md:text-2xl font-serif font-light text-stone-600 leading-relaxed max-w-xl">
+                    A retrospective on the incandescent glass bubble that vanquished the night, and the silent solid-state revolution that redefined artificial suns.
+                </p>
+                <div class="flex items-center space-x-4 pt-4 border-t border-stone-200 max-w-md font-sans text-xs text-stone-500 uppercase tracking-wider">
+                    <div>
+                        <span class="block text-stone-900 font-bold">Written By</span>
+                        <span>Alistair Thorne</span>
+                    </div>
+                    <div class="border-l border-stone-300 h-8"></div>
+                    <div>
+                        <span class="block text-stone-900 font-bold">Published</span>
+                        <span>June 19, 2026</span>
+                    </div>
+                    <div class="border-l border-stone-300 h-8"></div>
+                    <div>
+                        <span class="block text-stone-900 font-bold">Read Time</span>
+                        <span>8 Mins</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Beautiful Interactive SVG Art Piece -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md p-8 bg-stone-100 rounded-3xl border border-stone-200 shadow-sm flex flex-col items-center group overflow-hidden">
+                    <div class="absolute inset-0 bg-radial-gradient from-amber-100/30 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+                    
+                    <!-- Decorative Radial Glow Behind Bulb -->
+                    <div id="hero-glow" class="absolute top-[35%] w-48 h-48 bg-amber-200 rounded-full blur-[60px] opacity-40 mix-blend-multiply transition-all duration-700"></div>
+                    
+                    <!-- Interactive Filament Light Bulb (SVG) -->
+                    <svg id="hero-bulb-svg" class="w-64 h-64 z-10 transition-transform duration-500 transform hover:scale-105" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Glass Dome -->
+                        <path d="M60 90C60 55 80 35 100 35C120 35 140 55 140 90C140 115 125 125 120 135H80C75 125 60 115 60 90Z" fill="none" stroke="#2C2B29" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Inner Mount Stem -->
+                        <path d="M100 135V110" stroke="#2C2B29" stroke-width="2"/>
+                        <path d="M92 110H108" stroke="#2C2B29" stroke-width="1.5"/>
+                        <!-- Filament Support Wires -->
+                        <path d="M85 110L80 75" stroke="#2C2B29" stroke-width="1.5"/>
+                        <path d="M115 110L120 75" stroke="#2C2B29" stroke-width="1.5"/>
+                        <!-- Filament Loops (Glows Yellow when toggled) -->
+                        <path id="filament" class="transition-all duration-500 stroke-amber-500 hover:stroke-amber-400" d="M80 75C80 75 90 60 100 60C110 60 120 75 120 75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Filament Glow Lines -->
+                        <g id="glow-lines" class="opacity-100 transition-opacity duration-500">
+                            <line x1="100" y1="20" x2="100" y2="10" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="45" y1="50" x2="35" y2="42" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="155" y1="50" x2="165" y2="42" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="30" y1="90" x2="15" y2="90" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="170" y1="90" x2="185" y2="90" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- Screw Base / Socket -->
+                        <path d="M80 135H120V143H80V135Z" fill="#D6D3C8" stroke="#2C2B29" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M82 143H118V151H82V143Z" fill="#D6D3C8" stroke="#2C2B29" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M85 151H115V158H85V151Z" fill="#D6D3C8" stroke="#2C2B29" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Bottom Contact Point -->
+                        <path d="M92 158H108L103 166H97L92 158Z" fill="#2C2B29"/>
+                    </svg>
+
+                    <!-- Interactive Switch Container -->
+                    <div class="mt-6 z-10 w-full flex flex-col items-center">
+                        <button id="hero-toggle-btn" class="px-6 py-2 bg-stone-900 text-stone-50 hover:bg-stone-800 transition-all font-sans text-xs tracking-wider uppercase rounded-full flex items-center space-x-2 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-md">
+                            <span class="relative flex h-2 w-2">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                              <span id="switch-dot" class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                            </span>
+                            <span id="switch-text">Switch Off Light</span>
+                        </button>
+                        <p class="text-[10px] text-stone-500 font-sans tracking-wide mt-2">Interact with the digital filament</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 1: History & Chronology (The Spark) -->
+    <section id="history" class="max-w-7xl mx-auto px-6 md:px-12 py-20 border-b border-stone-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <!-- Left Side: Editorial Typography Column -->
+            <div class="lg:col-span-4 lg:sticky lg:top-24 h-fit">
+                <span class="text-xs uppercase tracking-widest font-sans font-bold text-amber-600 block mb-2">Chronicle & Epochs</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-stone-900 mb-6">The Century of Combustion.</h2>
+                <div class="h-1 w-20 bg-amber-500 mb-6"></div>
+                <p class="text-stone-600 leading-relaxed font-serif text-sm md:text-base">
+                    From volatile sparks in high-vacuum glass jars to modern gallium-nitride light emitting semiconductors, tracing human luminescence is to map out modern industrial progress itself. Click through the key ages to witness how darkness was systematically dismantled.
+                </p>
+            </div>
+
+            <!-- Right Side: Interactive Vertical Chronology Timeline -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- Timeline Card 1 -->
+                <div class="timeline-card p-8 bg-stone-100/60 rounded-2xl border border-stone-200 hover:border-amber-500/50 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <span class="font-display text-4xl italic text-amber-600">1802</span>
+                        <span class="font-sans text-xs uppercase tracking-wider bg-stone-200 px-3 py-1 rounded-full text-stone-600 font-semibold w-fit">The Birth of the Arc</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-950 mb-2 font-display">Humphry Davy’s Incandescent Spark</h3>
+                    <p class="text-stone-600 font-serif text-sm leading-relaxed">
+                        Long before Edison, English chemist Humphry Davy connected a high-power voltaic pile battery to charcoal strips, generating the first intense, volatile artificial arc light. Though blindingly bright and extremely brief, it established a radical truth: electricity could conquer absolute shadows.
+                    </p>
+                </div>
+
+                <!-- Timeline Card 2 -->
+                <div class="timeline-card p-8 bg-stone-100/60 rounded-2xl border border-stone-200 hover:border-amber-500/50 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <span class="font-display text-4xl italic text-amber-600">1879</span>
+                        <span class="font-sans text-xs uppercase tracking-wider bg-stone-200 px-3 py-1 rounded-full text-stone-600 font-semibold w-fit">Commercializing the Glow</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-950 mb-2 font-display">Edison, Swan, & The Carbonized Thread</h3>
+                    <p class="text-stone-600 font-serif text-sm leading-relaxed">
+                        By carbonizing a simple sewing thread (and eventually Japanese bamboo) and securing a near-perfect vacuum inside glass, Thomas Edison, working in tandem with British physicist Joseph Swan, crafted a bulb capable of burning for over 1,200 hours. The grid was born, turning lights from localized experiments into structural utilities.
+                    </p>
+                </div>
+
+                <!-- Timeline Card 3 -->
+                <div class="timeline-card p-8 bg-stone-100/60 rounded-2xl border border-stone-200 hover:border-amber-500/50 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <span class="font-display text-4xl italic text-amber-600">1962</span>
+                        <span class="font-sans text-xs uppercase tracking-wider bg-stone-200 px-3 py-1 rounded-full text-stone-600 font-semibold w-fit">Solid State Genesis</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-950 mb-2 font-display">Nick Holonyak Jr. & The Red LED</h3>
+                    <p class="text-stone-600 font-serif text-sm leading-relaxed">
+                        Working at General Electric, Holonyak engineered the first practical visible-spectrum light-emitting diode (LED). Stripping away glass containers, vacuum seals, and fragile heated metal filaments, he paved the way for solid-state semiconductors that generate light via moving electrons.
+                    </p>
+                </div>
+
+                <!-- Timeline Card 4 -->
+                <div class="timeline-card p-8 bg-stone-100/60 rounded-2xl border border-stone-200 hover:border-amber-500/50 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <span class="font-display text-4xl italic text-amber-600">1994</span>
+                        <span class="font-sans text-xs uppercase tracking-wider bg-stone-200 px-3 py-1 rounded-full text-stone-600 font-semibold w-fit">The Holy Grail</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-950 mb-2 font-display">Nakamura, Akasaki, & Amano’s Blue LED</h3>
+                    <p class="text-stone-600 font-serif text-sm leading-relaxed">
+                        While red and green LEDs existed, high-energy *blue* light was mathematically and chemically elusive. Its discovery in the 1990s using Gallium Nitride completed the additive primary color wheel (RGB). Combining blue LEDs with yellow phosphors unlocked bright, highly efficient white light—a feat that earned them the 2014 Nobel Prize.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 2: Anatomy of Light (Interactive Schematic) -->
+    <section id="anatomy" class="bg-stone-900 text-stone-100 py-24 border-b border-stone-850">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-widest font-sans font-bold text-amber-500 block mb-2">Technical Schematic</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-white">Anatomy of Illumination</h2>
+                <div class="h-1 w-16 bg-amber-500 mx-auto mt-4 mb-6"></div>
+                <p class="text-stone-400 font-serif text-sm leading-relaxed">
+                    Compare the fragile beauty of the original Edison style vacuum-based bulb with the architectural engineering of a modern Solid-State LED. Click each component marker to inspect its functional secrets.
+                </p>
+            </div>
+
+            <!-- Segment Switcher Header -->
+            <div class="flex justify-center space-x-4 mb-12 font-sans text-xs tracking-wider">
+                <button id="anatomy-incand-btn" class="px-6 py-2 rounded-full border border-amber-500 bg-amber-500/10 text-amber-400 font-bold transition-all focus:outline-none">
+                    CLASSIC INCANDESCENT
+                </button>
+                <button id="anatomy-led-btn" class="px-6 py-2 rounded-full border border-stone-700 text-stone-400 font-bold transition-all hover:border-stone-500 focus:outline-none">
+                    MODERN SOLID-STATE LED
+                </button>
+            </div>
+
+            <!-- Content Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left: SVG Illustration / Diagram Area -->
+                <div class="lg:col-span-6 flex justify-center bg-stone-950 p-8 rounded-3xl border border-stone-800 relative min-h-[400px]">
+                    
+                    <!-- Diagram 1: Incandescent -->
+                    <div id="diagram-incandescent" class="relative w-full max-w-sm flex justify-center transition-all duration-500">
+                        <svg class="w-72 h-72" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Glass bulb boundary -->
+                            <path d="M60 85C60 50 80 30 100 30C120 30 140 50 140 85C140 110 125 120 120 130H80C75 120 60 110 60 85Z" stroke="#52525B" stroke-width="2" fill="none"/>
+                            
+                            <!-- Interactive Hotspots -->
+                            <!-- Filament Hotspot (1) -->
+                            <circle id="hotspot-filament" cx="100" cy="55" r="10" class="fill-amber-500/20 stroke-amber-500 stroke-2 cursor-pointer animate-pulse hover:fill-amber-500/50" onclick="showAnatomy('filament')"/>
+                            <!-- Glass Envelope Hotspot (2) -->
+                            <circle id="hotspot-glass" cx="135" cy="70" r="10" class="fill-stone-700/50 stroke-stone-500 stroke-2 cursor-pointer animate-pulse hover:fill-stone-400" onclick="showAnatomy('glass')"/>
+                            <!-- Noble Gas Filling (3) -->
+                            <circle id="hotspot-gas" cx="100" cy="95" r="10" class="fill-blue-500/20 stroke-blue-400 stroke-2 cursor-pointer animate-pulse hover:fill-blue-500/50" onclick="showAnatomy('gas')"/>
+                            <!-- Metal Base (4) -->
+                            <circle id="hotspot-base" cx="100" cy="140" r="10" class="fill-amber-700/20 stroke-amber-600 stroke-2 cursor-pointer animate-pulse hover:fill-amber-500/50" onclick="showAnatomy('base')"/>
+
+                            <!-- Inner Components details for visual clarity -->
+                            <path d="M100 130V105" stroke="#3F3F46" stroke-width="2"/>
+                            <path d="M85 105L80 65" stroke="#3F3F46" stroke-width="1"/>
+                            <path d="M115 105L120 65" stroke="#3F3F46" stroke-width="1"/>
+                            <path d="M80 65C80 65 90 50 100 50C110 50 120 65 120 65" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M80 130H120V150H80V130Z" fill="#27272A"/>
+                        </svg>
+                        <div class="absolute bottom-2 left-2 text-[10px] text-stone-500 font-sans tracking-wide">
+                            Click circular points on the diagram to inspect.
+                        </div>
+                    </div>
+
+                    <!-- Diagram 2: Modern LED (Hidden by default) -->
+                    <div id="diagram-led" class="hidden relative w-full max-w-sm flex justify-center transition-all duration-500">
+                        <svg class="w-72 h-72" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Diffuser Dome -->
+                            <path d="M60 90C60 60 75 40 100 40C125 40 140 60 140 90H60Z" stroke="#52525B" stroke-width="2" fill="none"/>
+                            <!-- Internal Aluminum Heatsink Base -->
+                            <path d="M60 90H140V125H60V90Z" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+                            <!-- LED Chip Board -->
+                            <path d="M65 88H135" stroke="#F59E0B" stroke-width="3"/>
+
+                            <!-- Hotspots -->
+                            <!-- Diffuser Dome Hotspot (5) -->
+                            <circle id="hotspot-diffuser" cx="100" cy="55" r="10" class="fill-stone-600/50 stroke-stone-400 stroke-2 cursor-pointer animate-pulse hover:fill-stone-400" onclick="showAnatomy('diffuser')"/>
+                            <!-- LED Chip Hotspot (6) -->
+                            <circle id="hotspot-chips" cx="100" cy="85" r="10" class="fill-amber-500/20 stroke-amber-500 stroke-2 cursor-pointer animate-pulse hover:fill-amber-500/50" onclick="showAnatomy('chips')"/>
+                            <!-- Heatsink (7) -->
+                            <circle id="hotspot-heatsink" cx="100" cy="110" r="10" class="fill-blue-500/20 stroke-blue-400 stroke-2 cursor-pointer animate-pulse hover:fill-blue-500/50" onclick="showAnatomy('heatsink')"/>
+                            <!-- Electronic Driver (8) -->
+                            <circle id="hotspot-driver" cx="100" cy="145" r="10" class="fill-green-500/20 stroke-green-400 stroke-2 cursor-pointer animate-pulse hover:fill-green-500/50" onclick="showAnatomy('driver')"/>
+
+                            <path d="M80 130H120V155H80V130Z" fill="#18181B"/>
+                        </svg>
+                        <div class="absolute bottom-2 left-2 text-[10px] text-stone-500 font-sans tracking-wide">
+                            Click circular points on the diagram to inspect.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Explanatory Card / Dynamic Text -->
+                <div class="lg:col-span-6 flex flex-col justify-center bg-stone-800/40 p-8 rounded-3xl border border-stone-800 min-h-[300px]">
+                    <div id="anatomy-content" class="space-y-4">
+                        <span id="anatomy-category" class="text-xs uppercase tracking-widest font-sans font-bold text-amber-500">Selected Component</span>
+                        <h3 id="anatomy-title" class="text-2xl font-bold font-display text-white">Select a component to inspect</h3>
+                        <p id="anatomy-text" class="text-stone-300 font-serif leading-relaxed text-sm">
+                            Clicking the pulse indicators on the classic incandescent bulb or modern LED designs reveals detailed atomic structures, metal alloys, and materials engineered to direct and shape luminescence.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 3: Atmosphere & Kelvin Scale Simulator -->
+    <section id="kelvin" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-b border-stone-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Side: Conceptual & Controls -->
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-xs uppercase tracking-widest font-sans font-bold text-amber-600 block mb-2">Color Physics</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-stone-900">Atmospheric Warmth.</h2>
+                <div class="h-1 w-20 bg-amber-500 my-4"></div>
+                <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                    Light temperature is measured in Kelvin (K), describing how high a theoretical absolute-black body must be heated to emit corresponding hues of light. From the deeply intimate candlelight amber of candle-lit rooms to the hyper-alert focus of standard laboratory daylight, light sets our biological circadian rhythms.
+                </p>
+
+                <!-- Interactive Color Temp Slider -->
+                <div class="p-6 bg-stone-100 rounded-2xl border border-stone-200 space-y-4">
+                    <div class="flex justify-between items-center text-xs font-sans font-bold text-stone-700">
+                        <span>KELVIN SCALE</span>
+                        <span id="kelvin-display" class="text-sm text-amber-600 bg-amber-100 px-3 py-1 rounded-full">2700K (Warm White)</span>
+                    </div>
+                    <input id="kelvin-slider" type="range" min="1800" max="6500" step="100" value="2700" class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                    <div class="flex justify-between text-[10px] font-sans text-stone-500">
+                        <span>1800K — Candle Amber</span>
+                        <span>4000K — Neutral Cool</span>
+                        <span>6500K — Daylight Blue</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Atmosphere Room Simulation Panel -->
+            <div class="lg:col-span-7">
+                <div class="relative w-full overflow-hidden bg-stone-950 p-6 md:p-12 rounded-3xl border border-stone-200 shadow-md">
+                    
+                    <!-- Decorative Light Beam Backdrop overlay controlled by JS -->
+                    <div id="room-ambient-glow" class="absolute inset-0 bg-amber-900/20 blur-xl opacity-80 mix-blend-screen transition-all duration-700 pointer-events-none"></div>
+
+                    <!-- Room SVG Frame -->
+                    <div class="relative z-10 w-full aspect-video rounded-2xl border border-stone-800 bg-stone-900/60 flex items-center justify-center p-6 shadow-inner overflow-hidden">
+                        
+                        <!-- Living Room Sketch Vector -->
+                        <svg class="w-full max-w-[420px] h-auto" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Walls -->
+                            <rect x="10" y="10" width="380" height="230" rx="4" fill="none" stroke="#52525B" stroke-width="2" stroke-dasharray="4 4"/>
+                            <!-- Table -->
+                            <rect x="130" y="180" width="140" height="15" rx="3" fill="#27272A" stroke="#71717A" stroke-width="1.5"/>
+                            <line x1="150" y1="195" x2="140" y2="240" stroke="#71717A" stroke-width="2"/>
+                            <line x1="250" y1="195" x2="260" y2="240" stroke="#71717A" stroke-width="2"/>
+                            
+                            <!-- Table Lamp Base -->
+                            <path d="M190 180H210L205 150H195L190 180Z" fill="#3F3F46" stroke="#71717A" stroke-width="1.5"/>
+                            <!-- Table Lamp Shade -->
+                            <path d="M180 150L170 110H230L220 150H180Z" fill="#18181B" stroke="#71717A" stroke-width="1.5"/>
+                            
+                            <!-- Simulated Dynamic Cone of Light (Fading & Color Shift via Dynamic styling) -->
+                            <polygon id="room-light-beam" points="200,110 110,240 290,240" fill="url(#lamp-light-gradient)" opacity="0.45" class="transition-all duration-500" style="mix-blend-mode: screen;"/>
+                            
+                            <!-- Picture Frame on Wall -->
+                            <rect x="40" y="50" width="60" height="80" rx="2" fill="none" stroke="#52525B" stroke-width="1.5"/>
+                            <circle cx="70" cy="90" r="12" fill="none" stroke="#52525B" stroke-width="1"/>
+                            
+                            <!-- Bookshelf silhouette -->
+                            <rect x="310" y="60" width="60" height="180" rx="2" fill="none" stroke="#52525B" stroke-width="1.5"/>
+                            <line x1="310" y1="100" x2="370" y2="100" stroke="#52525B" stroke-width="1.5"/>
+                            <line x1="310" y1="150" x2="370" y2="150" stroke="#52525B" stroke-width="1.5"/>
+                            <line x1="310" y1="200" x2="370" y2="200" stroke="#52525B" stroke-width="1.5"/>
+
+                            <!-- Gradients Definition -->
+                            <defs>
+                                <radialGradient id="lamp-light-gradient" cx="50%" cy="0%" r="100%">
+                                    <stop id="light-grad-stop-1" offset="0%" stop-color="#D97706" stop-opacity="0.9"/>
+                                    <stop id="light-grad-stop-2" offset="100%" stop-color="#2C2B29" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                        </svg>
+
+                        <!-- Float Label dynamic -->
+                        <div class="absolute bottom-4 right-4 bg-stone-900/90 border border-stone-700 px-4 py-2 rounded-lg font-sans text-[11px] text-stone-300">
+                            <span class="block text-amber-500 font-bold uppercase tracking-wider mb-0.5">Application Note</span>
+                            <span id="kelvin-note">Deep atmospheric ambient lighting. Evokes historic candle glow. Ideal for accent spaces.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 4: Efficiency, Lifespan, and Sustainability Calculus -->
+    <section id="calculator" class="bg-stone-100 py-24 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Side: Interactive Inputs and Descriptions -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs uppercase tracking-widest font-sans font-bold text-amber-600 block mb-2">Sustainable Economics</span>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-stone-900">The Eco-Calculus.</h2>
+                    <div class="h-1 w-20 bg-amber-500 my-4"></div>
+                    <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                        A typical filament light bulb transforms a massive <span class="text-stone-900 font-bold">95% of its consumed electrical energy directly into waste heat</span>, sacrificing a mere 5% to true luminous photon generation. Dynamic transition into LEDs has slashed domestic carbon metrics globally. Drag the interactive sliders to compute the financial comparison.
+                    </p>
+
+                    <!-- Interactive Inputs -->
+                    <div class="space-y-6 bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                        <!-- Slider 1: Bulb Count -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-sans font-bold text-stone-700">
+                                <span>TOTAL BULBS IN HOUSE</span>
+                                <span id="calc-count-display">15 Bulbs</span>
+                            </div>
+                            <input id="calc-count" type="range" min="1" max="50" value="15" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800">
+                        </div>
+
+                        <!-- Slider 2: Daily Hours -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-sans font-bold text-stone-700">
+                                <span>DAILY USAGE (HOURS)</span>
+                                <span id="calc-hours-display">6 Hours</span>
+                            </div>
+                            <input id="calc-hours" type="range" min="1" max="24" value="6" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800">
+                        </div>
+
+                        <!-- Slider 3: Electricity Cost -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-sans font-bold text-stone-700">
+                                <span>ELECTRICITY RATE ($/kWh)</span>
+                                <span id="calc-rate-display">$0.18</span>
+                            </div>
+                            <input id="calc-rate" type="range" min="0.05" max="0.50" step="0.01" value="0.18" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-stone-800">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Beautiful Comparison Analytics Chart -->
+                <div class="lg:col-span-7 flex flex-col justify-center">
+                    <div class="bg-stone-50 p-8 rounded-3xl border border-stone-200 shadow-sm space-y-6">
+                        <div class="border-b border-stone-200 pb-4">
+                            <h3 class="text-lg font-bold font-sans text-stone-900">Estimated Annual Operating Cost</h3>
+                            <p class="text-xs font-sans text-stone-500">Based on configured household metrics</p>
+                        </div>
+
+                        <!-- Grid Comparative Columns -->
+                        <div class="space-y-6">
+                            
+                            <!-- Incandescent cost card -->
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-sans font-bold text-stone-700 mb-2">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                                        <span>Traditional Incandescent (60W equiv)</span>
+                                    </span>
+                                    <span id="cost-incand" class="text-sm font-bold text-stone-900">$210.24 / yr</span>
+                                </div>
+                                <div class="w-full bg-stone-200 rounded-full h-4 overflow-hidden">
+                                    <div id="bar-incand" class="bg-red-400 h-full transition-all duration-500" style="width: 100%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Halogen cost card -->
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-sans font-bold text-stone-700 mb-2">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                        <span>Halogen Bulb (43W equiv)</span>
+                                    </span>
+                                    <span id="cost-halogen" class="text-sm font-bold text-stone-900">$150.68 / yr</span>
+                                </div>
+                                <div class="w-full bg-stone-200 rounded-full h-4 overflow-hidden">
+                                    <div id="bar-halogen" class="bg-amber-400 h-full transition-all duration-500" style="width: 71%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- CFL cost card -->
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-sans font-bold text-stone-700 mb-2">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                                        <span>Compact Fluorescent (CFL - 15W equiv)</span>
+                                    </span>
+                                    <span id="cost-cfl" class="text-sm font-bold text-stone-900">$52.56 / yr</span>
+                                </div>
+                                <div class="w-full bg-stone-200 rounded-full h-4 overflow-hidden">
+                                    <div id="bar-cfl" class="bg-blue-400 h-full transition-all duration-500" style="width: 25%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Modern LED cost card -->
+                            <div>
+                                <div class="flex justify-between items-center text-xs font-sans font-bold text-stone-750 mb-2">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                        <span class="text-emerald-800">Modern Solid-State LED (9.5W equiv)</span>
+                                    </span>
+                                    <span id="cost-led" class="text-sm font-extrabold text-emerald-600">$33.28 / yr</span>
+                                </div>
+                                <div class="w-full bg-stone-200 rounded-full h-4 overflow-hidden">
+                                    <div id="bar-led" class="bg-emerald-500 h-full transition-all duration-500" style="width: 15%;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Real-time savings projection highlight badge -->
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                            <div>
+                                <span class="block text-xs font-sans text-emerald-800 uppercase tracking-widest font-semibold">Your Switched Savings</span>
+                                <span class="text-stone-600 text-xs font-serif leading-none">Transitioning completely from Incandescent to LED in your home saves:</span>
+                            </div>
+                            <div class="text-left md:text-right font-display text-2xl font-bold text-emerald-600" id="total-savings">
+                                $176.96 / year
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 5: Gallery of Modern Luminaries -->
+    <section class="max-w-7xl mx-auto px-6 md:px-12 py-24">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs uppercase tracking-widest font-sans font-bold text-amber-600 block mb-2">Curated Catalogue</span>
+            <h2 class="text-4xl md:text-5xl font-display font-bold tracking-tight text-stone-900">Iconic Form Factors</h2>
+            <div class="h-1 w-16 bg-amber-500 mx-auto mt-4 mb-6"></div>
+            <p class="text-stone-600 font-serif text-sm leading-relaxed">
+                As physical glass enclosures lost their thermodynamic requirements, designers transformed lightbulbs into architectural and interior centerpiece art.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Bulb item 1 -->
+            <div class="bg-stone-100 rounded-2xl p-6 border border-stone-200 flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+                <div class="flex justify-center mb-6 py-4 bg-white rounded-xl border border-stone-150 relative overflow-hidden">
+                    <!-- Edison Globe SVG -->
+                    <svg class="w-24 h-24 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 100 100" fill="none">
+                        <!-- Filament glowing trace -->
+                        <path d="M50 70V55 M42 55L45 35 M58 55L55 35 M45 35C45 35 48 20 50 20C52 20 55 35 55 35" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Globe shape -->
+                        <circle cx="50" cy="45" r="28" stroke="#1C1B1A" stroke-width="2"/>
+                        <path d="M40 70H60V80H40V70Z" fill="#D6D3C8" stroke="#1C1B1A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-sans font-bold text-amber-600 tracking-wider block uppercase">A19 Standard Classic</span>
+                    <h3 class="text-lg font-bold font-display text-stone-900 mb-2">The Historic Teardrop</h3>
+                    <p class="text-stone-600 text-xs font-serif leading-relaxed">
+                        The original teardrop silhouette that defined 20th-century residential power. Highly nostalgic, universally standard.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bulb item 2 -->
+            <div class="bg-stone-100 rounded-2xl p-6 border border-stone-200 flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+                <div class="flex justify-center mb-6 py-4 bg-white rounded-xl border border-stone-150 relative overflow-hidden">
+                    <!-- Edison Bulb SVG -->
+                    <svg class="w-24 h-24 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 100 100" fill="none">
+                        <!-- Filament loops -->
+                        <path d="M48 65V50 M44 50L46 25 M56 50L54 25 M46 25L48 40L50 25L52 40L54 25" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Pear shape ST64 -->
+                        <path d="M38 40C38 25 45 20 50 20C55 20 62 25 62 40C62 55 58 60 56 65H44C42 60 38 55 38 40Z" stroke="#1C1B1A" stroke-width="2"/>
+                        <path d="M44 65H56V75H44V65Z" fill="#D6D3C8" stroke="#1C1B1A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-sans font-bold text-amber-600 tracking-wider block uppercase">ST64 Vintage Pear</span>
+                    <h3 class="text-lg font-bold font-display text-stone-900 mb-2">Edison Amber Filament</h3>
+                    <p class="text-stone-600 text-xs font-serif leading-relaxed">
+                        Features vertical warm glowing spirals. Highly appreciated in modern cafes for vintage ambiance and raw glass detailing.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bulb item 3 -->
+            <div class="bg-stone-100 rounded-2xl p-6 border border-stone-200 flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+                <div class="flex justify-center mb-6 py-4 bg-white rounded-xl border border-stone-150 relative overflow-hidden">
+                    <!-- Tubular Bulb SVG -->
+                    <svg class="w-24 h-24 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 100 100" fill="none">
+                        <!-- Linear filament -->
+                        <path d="M48 70V25" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M52 70V25" stroke="#B45309" stroke-width="1.5" stroke-dasharray="2 2" stroke-linecap="round"/>
+                        <!-- Tubular T30 -->
+                        <rect x="40" y="15" width="20" height="55" rx="10" stroke="#1C1B1A" stroke-width="2"/>
+                        <path d="M40 70H60V80H40V70Z" fill="#D6D3C8" stroke="#1C1B1A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-sans font-bold text-amber-600 tracking-wider block uppercase">T30 Tubular Column</span>
+                    <h3 class="text-lg font-bold font-display text-stone-900 mb-2">The Architectural Tube</h3>
+                    <p class="text-stone-600 text-xs font-serif leading-relaxed">
+                        An elegant vertical design that pairs wonderfully with open vertical pendants, minimalist brass fixtures, and task spotlights.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bulb item 4 -->
+            <div class="bg-stone-100 rounded-2xl p-6 border border-stone-200 flex flex-col justify-between group hover:shadow-md transition-all duration-300">
+                <div class="flex justify-center mb-6 py-4 bg-white rounded-xl border border-stone-150 relative overflow-hidden">
+                    <!-- G95 Globe Bulb SVG -->
+                    <svg class="w-24 h-24 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 100 100" fill="none">
+                        <!-- Large Globe outer -->
+                        <circle cx="50" cy="40" r="32" stroke="#1C1B1A" stroke-width="2"/>
+                        <!-- Crown pattern LED elements inside -->
+                        <path d="M42 65V50 L50 35 L58 50 V65" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="50" cy="35" r="2" fill="#B45309"/>
+                        <path d="M42 65H58V75H42V65Z" fill="#D6D3C8" stroke="#1C1B1A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-sans font-bold text-amber-600 tracking-wider block uppercase">G95 Oversized Globe</span>
+                    <h3 class="text-lg font-bold font-display text-stone-900 mb-2">The Spherical Orb</h3>
+                    <p class="text-stone-600 text-xs font-serif leading-relaxed">
+                        A grand statement of absolute geometric form. Perfect for exposed multi-arm branching chandeliers and sleek dining drop lights.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Editorial Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-16 px-6 md:px-12 border-t border-stone-850">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-stone-800 pb-12 mb-12">
+            
+            <!-- Grid item 1 -->
+            <div class="md:col-span-5 space-y-4">
+                <h3 class="text-xl font-display font-bold text-white tracking-wider">THE LUMEN</h3>
+                <p class="text-stone-500 font-serif text-xs leading-relaxed max-w-sm">
+                    A digital interactive chronicle of design, engineering, and cultural history behind modern lighting. Investigating our eternal quest to replace the sun.
+                </p>
+            </div>
+
+            <!-- Grid item 2 -->
+            <div class="md:col-span-3 space-y-2 text-xs font-sans tracking-wide">
+                <h4 class="text-stone-300 font-bold uppercase tracking-widest mb-2">Editorial Sections</h4>
+                <a href="#history" class="block hover:text-white transition-colors">01. Chronology of Light</a>
+                <a href="#anatomy" class="block hover:text-white transition-colors">02. Anatomy & Materials</a>
+                <a href="#kelvin" class="block hover:text-white transition-colors">03. Atmosphere & Kelvin Scale</a>
+                <a href="#calculator" class="block hover:text-white transition-colors">04. Eco-Calculus Efficiency</a>
+            </div>
+
+            <!-- Grid item 3 -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-xs font-sans text-stone-300 font-bold uppercase tracking-widest">Aisthesis Digest</h4>
+                <p class="text-stone-500 font-serif text-xs">
+                    Receive long-form aesthetic essays on the spatial artifacts and designs transforming human habitation directly in your mailbox weekly.
+                </p>
+                
+                <!-- Subscription mini-form -->
+                <div class="flex">
+                    <input type="email" placeholder="Your email address" class="bg-stone-850 border border-stone-800 text-stone-100 text-xs font-sans rounded-l-lg px-4 py-2 w-full focus:outline-none focus:ring-1 focus:ring-amber-500">
+                    <button class="bg-stone-100 hover:bg-amber-500 hover:text-stone-950 text-stone-950 px-4 py-2 rounded-r-lg font-sans text-xs tracking-wider uppercase font-semibold transition-all">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] font-sans text-stone-600 tracking-widest uppercase gap-4">
+            <div>
+                <span>© 2026 THE LUMEN PUBLISHING CO. ALL RIGHTS RESERVED.</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-stone-400">Privacy Policy</a>
+                <a href="#" class="hover:text-stone-400">Terms of Use</a>
+                <a href="#" class="hover:text-stone-400">Editorial Board</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for interactive elements, simulation, calculations, and animations -->
+    <script>
+        // 1. Hero Toggle Interactivity (Turning on/off hero filament light)
+        const heroToggleBtn = document.getElementById('hero-toggle-btn');
+        const heroGlow = document.getElementById('hero-glow');
+        const filament = document.getElementById('filament');
+        const glowLines = document.getElementById('glow-lines');
+        const switchDot = document.getElementById('switch-dot');
+        const switchText = document.getElementById('switch-text');
+        let isLightOn = true;
+
+        heroToggleBtn.addEventListener('click', () => {
+            isLightOn = !isLightOn;
+            if (isLightOn) {
+                // Light On state
+                heroGlow.style.opacity = '0.4';
+                heroGlow.style.transform = 'scale(1)';
+                filament.setAttribute('stroke', '#D97706');
+                glowLines.style.opacity = '1';
+                switchDot.classList.add('bg-amber-500');
+                switchDot.classList.remove('bg-stone-400');
+                switchText.textContent = 'Switch Off Light';
+            } else {
+                // Light Off state
+                heroGlow.style.opacity = '0';
+                heroGlow.style.transform = 'scale(0.8)';
+                filament.setAttribute('stroke', '#71717A');
+                glowLines.style.opacity = '0';
+                switchDot.classList.remove('bg-amber-500');
+                switchDot.classList.add('bg-stone-400');
+                switchText.textContent = 'Switch On Light';
+            }
+        });
+
+        // 2. Anatomy Panel Toggle Details & Hotspots Interaction
+        const incandBtn = document.getElementById('anatomy-incand-btn');
+        const ledBtn = document.getElementById('anatomy-led-btn');
+        const diagIncand = document.getElementById('diagram-incandescent');
+        const diagLed = document.getElementById('diagram-led');
+
+        const anatomyTitle = document.getElementById('anatomy-title');
+        const anatomyText = document.getElementById('anatomy-text');
+        const anatomyCategory = document.getElementById('anatomy-category');
+
+        // Toggle overall diagram views
+        incandBtn.addEventListener('click', () => {
+            incandBtn.className = "px-6 py-2 rounded-full border border-amber-500 bg-amber-500/10 text-amber-400 font-bold transition-all focus:outline-none";
+            ledBtn.className = "px-6 py-2 rounded-full border border-stone-700 text-stone-400 font-bold transition-all hover:border-stone-500 focus:outline-none";
+            diagIncand.classList.remove('hidden');
+            diagLed.classList.add('hidden');
+            
+            // Default select info
+            anatomyCategory.textContent = "CLASSIC ARCHITECTURE";
+            anatomyTitle.textContent = "Edison Incandescent Bulb";
+            anatomyText.textContent = "A timeless design involving passing an electrical current through a carbon or tungsten thread situated in a neutral atmosphere or vacuum.";
+        });
+
+        ledBtn.addEventListener('click', () => {
+            ledBtn.className = "px-6 py-2 rounded-full border border-amber-500 bg-amber-500/10 text-amber-400 font-bold transition-all focus:outline-none";
+            incandBtn.className = "px-6 py-2 rounded-full border border-stone-700 text-stone-400 font-bold transition-all hover:border-stone-500 focus:outline-none";
+            diagIncand.classList.add('hidden');
+            diagLed.classList.remove('hidden');
+
+            // Default select info
+            anatomyCategory.textContent = "SOLID-STATE ARCHITECTURE";
+            anatomyTitle.textContent = "Solid-State LED Module";
+            anatomyText.textContent = "Replaces fragile vacuum globes with heavy-duty thermal heatsinks, silicon micro-chips, and synthetic phosphors to turn current directly into luminous photons.";
+        });
+
+        // Detailed hotspot interaction mapping
+        const componentDetails = {
+            filament: {
+                category: "INCANDESCENT COMPONENTS",
+                title: "Tungsten Wire Filament",
+                text: "Crafted into structural tightly-wound coils. Chosen due to its exceptionally high melting temperature (3,422°C), allowing it to glow blindingly bright white-hot without vaporizing immediately."
+            },
+            glass: {
+                category: "INCANDESCENT COMPONENTS",
+                title: "Silicate Glass Envelope",
+                text: "A delicate glass sphere molded to isolate internal elements from oxygen. Prevents immediate oxidation and combustion of structural metals, ensuring sustained thermal glow."
+            },
+            gas: {
+                category: "INCANDESCENT COMPONENTS",
+                title: "Noble Gas Fill",
+                text: "Contains argon, nitrogen, or krypton gas. These inactive, inert atoms acts as buffers, suppressing tungsten evaporation and letting filament strands operate at much hotter thresholds for longer lifespans."
+            },
+            base: {
+                category: "INCANDESCENT COMPONENTS",
+                title: "Edison Screw Base (E26)",
+                text: "Engineered by Edison in 1900. Consists of a threaded metal terminal and insulation. Secures the fixture physically and routes electrical current directly through positive/negative wire lines."
+            },
+            diffuser: {
+                category: "LED COMPONENTS",
+                title: "Opal Polycarbonate Diffuser",
+                text: "A shatter-proof dome coated in visual micro-scattering particles. Blurs intense spot beams from physical point-source LED emitters into a pleasant, wide-angle ambient room illumination."
+            },
+            chips: {
+                category: "LED COMPONENTS",
+                title: "Gallium-Nitride LED Chips",
+                text: "Tiny silicon semi-conducting chips where microscopic sub-atomic magic occurs. Moving electrons bridge raw energy gaps, releasing precise packets of light energy called photons without converting mass heat."
+            },
+            heatsink: {
+                category: "LED COMPONENTS",
+                title: "Aluminum Thermal Heatsink",
+                text: "The unsung hero of LEDs. While LEDs don't burn fingers, chips remain susceptible to internal heat decay. This heavy-duty finned metal plate channels thermal energy quickly away, safeguarding vital circuitry."
+            },
+            driver: {
+                category: "LED COMPONENTS",
+                title: "Solid-State IC Power Driver",
+                text: "The brain inside the stem. Steps down standard volatile grid currents (120V alternating current) into incredibly steady low-voltage direct current (DC) optimized for sensitive semiconductors."
+            }
+        };
+
+        window.showAnatomy = function(key) {
+            const data = componentDetails[key];
+            if (data) {
+                // Apply subtle fade transition via classes
+                anatomyContent.style.opacity = '0';
+                setTimeout(() => {
+                    anatomyCategory.textContent = data.category;
+                    anatomyTitle.textContent = data.title;
+                    anatomyText.textContent = data.text;
+                    anatomyContent.style.opacity = '1';
+                }, 200);
+            }
+        }
+        
+        // Add basic transition styles manually
+        const anatomyContent = document.getElementById('anatomy-content');
+        anatomyContent.style.transition = 'opacity 0.2s ease-in-out';
+
+        // 3. Kelvin Scale Room Visualizer Interaction
+        const kelvinSlider = document.getElementById('kelvin-slider');
+        const kelvinDisplay = document.getElementById('kelvin-display');
+        const kelvinNote = document.getElementById('kelvin-note');
+        const roomAmbientGlow = document.getElementById('room-ambient-glow');
+        const lightGradStop1 = document.getElementById('light-grad-stop-1');
+
+        // Linear interpolation helper
+        function interpolateColor(kVal) {
+            // Mapping Kelvin value to approximate visual color RGB profiles
+            if (kVal < 2500) {
+                // Candle amber (253, 224, 115) to warm white
+                return { rgb: '253, 150, 60', beam: '#FF8A3D', note: "Deep atmospheric amber. Evokes historic flame. Perfect for intimate spaces, bar lounges, and bedtime read lamps." };
+            } else if (kVal < 3500) {
+                // Warm-white
+                return { rgb: '253, 240, 195', beam: '#F59E0B', note: "Standard warm comforting residential glow. High visually inviting clarity. Excellent for living spaces and dining room pendant sets." };
+            } else if (kVal < 4500) {
+                // Cool White
+                return { rgb: '244, 245, 246', beam: '#EAE8E1', note: "Clean, neutral white. Highly crisp and modern without clinical feelings. Highly recommended for cooking surfaces, offices, and garages." };
+            } else {
+                // Daylight blue
+                return { rgb: '191, 219, 254', beam: '#3B82F6', note: "Vibrant high-intensity cool daylight mimicking northern sun sky. Heightens adrenaline, focus, and visual acuity. Ideal for labs and work stations." };
+            }
+        }
+
+        kelvinSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            const atmosphere = interpolateColor(val);
+            
+            // Update Text UI
+            kelvinDisplay.textContent = `${val}K`;
+            kelvinNote.textContent = atmosphere.note;
+            
+            // Adjust Background Ambience
+            roomAmbientGlow.style.backgroundColor = `rgba(${atmosphere.rgb}, 0.25)`;
+            
+            // Adjust light beam color profile inside SVG
+            lightGradStop1.setAttribute('stop-color', atmosphere.beam);
+        });
+
+        // 4. Sustainability & Dynamic Operating Cost Calculator
+        const calcCountInput = document.getElementById('calc-count');
+        const calcHoursInput = document.getElementById('calc-hours');
+        const calcRateInput = document.getElementById('calc-rate');
+
+        const calcCountDisplay = document.getElementById('calc-count-display');
+        const calcHoursDisplay = document.getElementById('calc-hours-display');
+        const calcRateDisplay = document.getElementById('calc-rate-display');
+
+        const costIncand = document.getElementById('cost-incand');
+        const costHalogen = document.getElementById('cost-halogen');
+        const costCfl = document.getElementById('cost-cfl');
+        const costLed = document.getElementById('cost-led');
+
+        const barIncand = document.getElementById('bar-incand');
+        const barHalogen = document.getElementById('bar-halogen');
+        const barCfl = document.getElementById('bar-cfl');
+        const barLed = document.getElementById('bar-led');
+
+        const totalSavings = document.getElementById('total-savings');
+
+        function updateCalculator() {
+            const count = parseInt(calcCountInput.value);
+            const hours = parseInt(calcHoursInput.value);
+            const rate = parseFloat(calcRateInput.value);
+
+            // Update Input Labels
+            calcCountDisplay.textContent = `${count} Bulbs`;
+            calcHoursDisplay.textContent = `${hours} Hours`;
+            calcRateDisplay.textContent = `$${rate.toFixed(2)}`;
+
+            // Calculate annual consumption (kWh)
+            // Watts: Incandescent=60, Halogen=43, CFL=15, LED=9.5
+            const yearlyFactor = (365 * hours * count) / 1000;
+            
+            const rawIncand = yearlyFactor * 60 * rate;
+            const rawHalogen = yearlyFactor * 43 * rate;
+            const rawCfl = yearlyFactor * 15 * rate;
+            const rawLed = yearlyFactor * 9.5 * rate;
+
+            // Formatted Strings
+            costIncand.textContent = `$${rawIncand.toFixed(2)} / yr`;
+            costHalogen.textContent = `$${rawHalogen.toFixed(2)} / yr`;
+            costCfl.textContent = `$${rawCfl.toFixed(2)} / yr`;
+            costLed.textContent = `$${rawLed.toFixed(2)} / yr`;
+
+            // Dynamic Relative Width calculation for comparison chart bars
+            const maxVal = Math.max(rawIncand, rawHalogen, rawCfl, rawLed);
+            barIncand.style.width = `${(rawIncand / maxVal) * 100}%`;
+            barHalogen.style.width = `${(rawHalogen / maxVal) * 100}%`;
+            barCfl.style.width = `${(rawCfl / maxVal) * 100}%`;
+            barLed.style.width = `${(rawLed / maxVal) * 100}%`;
+
+            // Calculate exact net savings
+            const netSavingsVal = rawIncand - rawLed;
+            totalSavings.textContent = `$${netSavingsVal.toFixed(2)} / year`;
+        }
+
+        // Attach listeners
+        calcCountInput.addEventListener('input', updateCalculator);
+        calcHoursInput.addEventListener('input', updateCalculator);
+        calcRateInput.addEventListener('input', updateCalculator);
+
+        // Initial running update on boot
+        updateCalculator();
+
+        // 5. Scroll Fade In Effect
+        const sections = document.querySelectorAll('.timeline-card, section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once animated in
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            section.classList.add('fade-in-section');
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
